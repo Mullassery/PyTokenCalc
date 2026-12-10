@@ -171,7 +171,7 @@ process-scoped, as documented.
 ## Installation
 
 ```bash
-pip install pytokencalc
+pip install pytokencalc          # OpenAI/Azure counting via tiktoken
 # or with uv
 uv pip install pytokencalc
 

@@ -158,6 +158,8 @@ All notable changes to PyTokenCalc are documented in this file.
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-10
+
 ### Added
 - `estimate_from_baseline(provider, model, task_type, input_tokens, *,
   baseline_dir=None)` and `BaselineEstimate`, re-exported from the package.
@@ -193,6 +195,12 @@ All notable changes to PyTokenCalc are documented in this file.
   leave an empty `token_baselines/` directory in the caller's cwd.
 - Default `count_tokens()` and `estimate_cost()` behavior is unchanged;
   neither uses baselines.
+
+### Fixed
+
+- `pytokencalc --help`, `-h` and `--version` work; they used to print `Unknown command`.
+- A plain `pip install pytokencalc` can count tokens: `tiktoken` is now a base dependency (OpenAI and Azure OpenAI). Missing optional providers are logged at debug level instead of printing a warning for each on every run, and "no counter" errors name the package to install.
+- Removed a stray tracked `tokenizers/__init__.py.bak`.
 
 ## [1.2.1] - 2026-09-22
 

@@ -50,49 +50,49 @@ class TokenCounterRegistry:
             self.register("openai", OpenAITokenCounter())
             logger.info("Registered OpenAI token counter (tiktoken)")
         except Exception as e:
-            logger.warning(f"OpenAI counter unavailable: {e}")
+            logger.debug(f"OpenAI counter unavailable: {e}")
 
         try:
             self.register("huggingface", HuggingFaceTokenCounter())
             logger.info("Registered HuggingFace token counter (transformers)")
         except Exception as e:
-            logger.warning(f"HuggingFace counter unavailable: {e}")
+            logger.debug(f"HuggingFace counter unavailable: {e}")
 
         try:
             self.register("anthropic", AnthropicTokenCounter())
             logger.info("Registered Anthropic token counter")
         except Exception as e:
-            logger.warning(f"Anthropic counter unavailable: {e}")
+            logger.debug(f"Anthropic counter unavailable: {e}")
 
         try:
             self.register("google", GoogleTokenCounter())
             logger.info("Registered Google token counter")
         except Exception as e:
-            logger.warning(f"Google counter unavailable: {e}")
+            logger.debug(f"Google counter unavailable: {e}")
 
         try:
             self.register("cohere", CohereTokenCounter())
             logger.info("Registered Cohere token counter")
         except Exception as e:
-            logger.warning(f"Cohere counter unavailable: {e}")
+            logger.debug(f"Cohere counter unavailable: {e}")
 
         try:
             self.register("azure", AzureOpenAITokenCounter())
             logger.info("Registered Azure OpenAI token counter")
         except Exception as e:
-            logger.warning(f"Azure OpenAI counter unavailable: {e}")
+            logger.debug(f"Azure OpenAI counter unavailable: {e}")
 
         try:
             self.register("opensource", OpenSourceTokenCounter())
             logger.info("Registered open-source model token counter")
         except Exception as e:
-            logger.warning(f"Open-source counter unavailable: {e}")
+            logger.debug(f"Open-source counter unavailable: {e}")
 
         try:
             self.register("ollama", OllamaTokenCounter())
             logger.info("Registered Ollama token counter")
         except Exception as e:
-            logger.warning(f"Ollama counter unavailable: {e}")
+            logger.debug(f"Ollama counter unavailable: {e}")
 
     def register(self, provider: str, counter: TokenCounter):
         """Register a new token counter"""
@@ -216,7 +216,8 @@ class TokenCounterRegistry:
         if not counter:
             raise ValueError(
                 f"No token counter available for model: {model}. "
-                f"Available counters: {list(self.counters.keys())}"
+                f"Available counters: {list(self.counters.keys())}. "
+                f"{_install_hint(model)}"
             )
 
         # Count tokens (with caching)
@@ -278,7 +279,8 @@ class TokenCounterRegistry:
         if not counter:
             raise ValueError(
                 f"No token counter available for model: {model}. "
-                f"Available counters: {list(self.counters.keys())}"
+                f"Available counters: {list(self.counters.keys())}. "
+                f"{_install_hint(model)}"
             )
 
         try:
@@ -426,3 +428,15 @@ def count_tokens(
 ) -> TokenCountResult:
     """Convenience function using global registry"""
     return get_global_registry().count_tokens(model, text, provider)
+
+
+def _install_hint(model: str) -> str:
+    """Say which optional package provides a tokenizer for ``model``."""
+    m = model.lower()
+    if m.startswith("claude"):
+        return "Install the Anthropic SDK: pip install anthropic"
+    if m.startswith("gemini"):
+        return "Install the Google SDK: pip install google-generativeai"
+    if m.startswith(("command", "embed-")):
+        return "Install the Cohere SDK: pip install cohere"
+    return 'Install the local tokenizers: pip install "pytokencalc[tokenizers]"'

@@ -393,6 +393,15 @@ def main():
 
     command = sys.argv[1]
 
+    if command in ("-h", "--help", "help"):
+        print_help()
+        return
+    if command in ("-V", "--version", "version"):
+        from . import __version__
+
+        print(f"pytokencalc {__version__}")
+        return
+
     try:
         if command == "count":
             if len(sys.argv) < 4:
