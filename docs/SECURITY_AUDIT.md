@@ -1,7 +1,7 @@
 # Security Vulnerability Audit - PyTokenCalc
 
 **Audit Date:** 2026-10-27
-**Repository:** /Users/georgimullassery/Desktop/Projects/PyTokenCalc
+**Repository:** https://github.com/Mullassery/PyTokenCalc
 **Total Findings:** 253
 
 ## Summary

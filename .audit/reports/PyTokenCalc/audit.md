@@ -1,7 +1,7 @@
 # Audit Report: PyTokenCalc
 
 **Audit Date:** 2026-10-26  
-**Repository Path:** `/Users/georgimullassery/Desktop/Projects/PyTokenCalc`  
+**Repository Path:** `https://github.com/Mullassery/PyTokenCalc`  
 **Audit Type:** Read-only systems design audit  
 **Version:** 1.5.0 (`pytokencalc/_version.py`)  
 **Branch:** `main`  

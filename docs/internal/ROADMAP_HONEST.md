@@ -17,7 +17,7 @@ added (23 tests). Full suite in this pass: `176 passed, 29 skipped`
 (opensource-transformer tests skip when `transformers` is absent; the
 `test_dynamic_model_discovery` test now skips instead of erroring with
 `AttributeError` when the opensource counter isn't registered).
-Repo: `/Users/georgimullassery/PyTokenCalc`, package version 1.2.0.
+Repo: `https://github.com/Mullassery/PyTokenCalc`, package version 1.2.0.
 
 ## 1. What's shipped and verified working
 
