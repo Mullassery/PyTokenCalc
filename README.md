@@ -424,14 +424,60 @@ pytest tests/ -v --cov=pytokencalc
 ruff check .
 ```
 
-## Related projects
+## Part of LLM Tooling & Intelligence
 
-- [PyStreamXL](../PyStreamXL) — stream large Excel workbooks with constant memory
-- [PyStreamPDF](../PyStreamPDF) — token-efficient PDF extraction for RAG
-- [PyStreamMCP](../PyStreamMCP) — context and token optimization for AI agents
-- [PyStreamAI](../PyStreamAI) — ML deployment toolkit (canary/A-B, cost tracking, ONNX)
-- [PyTokenCalc](../PyTokenCalc) — LLM token counting and cost estimation
-- [Browse all projects](../Mullassery-profile)
+PyTokenCalc is one of ten tools in the [LLM Tooling & Intelligence](https://github.com/Mullassery#llm-tooling--intelligence) family. Each tool runs on its own and owns one job. Shared contracts between them are being added; this section says plainly which connections exist today and which are planned.
+
+| Layer | Repo | Owns |
+|---|---|---|
+| Core infrastructure | **PyTokenCalc** (this repo) | Token counts, the price list, usage reconciliation |
+|  | [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) | Routing model calls across hosted and local providers |
+|  | [OpenAnchor](https://github.com/Mullassery/OpenAnchor) | Attributing token usage and cost inside your app |
+|  | [PyStreamAI](https://github.com/Mullassery/PyStreamAI) | Serving and deploying your own models |
+| Context engineering | [PyContextFold](https://github.com/Mullassery/PyContextFold) | Folding content to fit a token budget, with loss labels |
+|  | [PyStreamMCP](https://github.com/Mullassery/PyStreamMCP) | Query planning and source discovery for agents |
+|  | [PyStreamPDF](https://github.com/Mullassery/PyStreamPDF) | Turning PDFs into token-budgeted chunks |
+| RAG intelligence | [PyVectorHound](https://github.com/Mullassery/PyVectorHound) | Why retrieval is weak |
+| Agent observability | [PyAgentHound](https://github.com/Mullassery/PyAgentHound) | Why an agent run failed |
+| Applied AI | [PyInterviewBot](https://github.com/Mullassery/PyInterviewBot) | Voice AI interviews on local models |
+
+### What this repo owns
+
+**Owns**
+
+- Token counting and tokenizer selection for every model
+- Model prices and cost calculation, including price freshness warnings
+- The `llm-usage.v1` record format and estimate-vs-actual reconciliation
+
+**Does not own** (and who does)
+
+- Choosing or calling a model: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+- Attributing spend to teams, features or sessions: [OpenAnchor](https://github.com/Mullassery/OpenAnchor)
+- Enforcing budgets on live calls: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+
+Where this repo's code still overlaps another tool's job, the owner's version is the reference and this repo will delegate to it.
+
+### Works with today
+
+- [OpenAnchor](https://github.com/Mullassery/OpenAnchor) ships a vendored copy of PyTokenCalc. OpenAnchor does not yet use it to compute cost; it records a cost only when the caller passes one.
+- [PyContextFold](https://github.com/Mullassery/PyContextFold) has an optional benchmark adapter (`pycontextfold[tokens]`) that counts tokens with PyTokenCalc.
+
+### Planned family integrations
+
+- Own the family's `llm-usage.v1` record (one record per model call: tokens, cost, pricing version, trace IDs, attribution). `Usage`, `CostBreakdown`, `parse_usage`, `reconcile` and `UsageLedger` are the starting point.
+- Be the single price list: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) and [PyStreamAI](https://github.com/Mullassery/PyStreamAI) keep their own prices today and would load PyTokenCalc's table, keeping their config as an override.
+- Count tokens for [PyContextFold](https://github.com/Mullassery/PyContextFold) and [PyStreamPDF](https://github.com/Mullassery/PyStreamPDF) when installed, so a token budget means the same number in every tool.
+
+### Privacy, PII and consent
+
+- Stores no prompt or response text. It counts tokens and keeps a tokenizer cache only.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+
+### Other related projects
+
+- [PyStreamXL](https://github.com/Mullassery/PyStreamXL) — stream large Excel workbooks with constant memory
+
+[Browse all projects →](https://github.com/Mullassery)
 
 ## License
 
