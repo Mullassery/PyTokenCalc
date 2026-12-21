@@ -4,10 +4,19 @@
 
 # PyTokenCalc
 
-[![PyPI](https://img.shields.io/pypi/v/pytokencalc)](https://pypi.org/project/pytokencalc/)
-[![CI](../PyTokenCalc/actions/workflows/ci.yml/badge.svg)](../PyTokenCalc/actions/workflows/ci.yml)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](./LICENSE)
+<!-- badges:start -->
+[![PyPI Version](https://img.shields.io/pypi/v/pytokencalc?logo=pypi&logoColor=white)](https://pypi.org/project/pytokencalc/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pytokencalc?label=downloads%2Fmonth&logo=pypi&logoColor=white)](https://pypistats.org/packages/pytokencalc)
+[![Python Versions](https://img.shields.io/pypi/pyversions/pytokencalc?logo=python&logoColor=white)](https://pypi.org/project/pytokencalc/)
+[![License](https://img.shields.io/github/license/Mullassery/PyTokenCalc)](https://github.com/Mullassery/PyTokenCalc/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/PyTokenCalc/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/PyTokenCalc/actions/workflows/ci.yml)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/PyTokenCalc?style=social)](https://github.com/Mullassery/PyTokenCalc/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/PyTokenCalc?style=social)](https://github.com/Mullassery/PyTokenCalc/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/PyTokenCalc)](https://github.com/Mullassery/PyTokenCalc/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/PyTokenCalc)](https://github.com/Mullassery/PyTokenCalc/issues)
+<!-- badges:end -->
 
 LLM token counting and cost estimation across cloud, local, and custom providers.
 
