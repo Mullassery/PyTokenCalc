@@ -152,6 +152,20 @@ provider-specific paths require their optional dependencies. See
 [`docs/internal/ROADMAP_HONEST.md`](docs/internal/ROADMAP_HONEST.md) for the full honest status and technical-debt
 list.
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| Prices, cost estimates, cache and batch costs | **Well** | Python tests with known prices | Price changes after the date of the snapshot |
+| Counting for OpenAI models | **Well** | The real `tiktoken` library | No known gap |
+| Counting for Claude, Gemini and Cohere | **Partly** | Stand-ins. Tests with the real services need your key and are skipped without it | How close the counts are |
+| Hugging Face and local models | **Partly** | A small part of the code | Each model |
+| REST and MCP servers, ledger | **Partly** | Python tests | Heavy use |
+
+Last checked: 2026-12-23.
+
 ## MCP server
 
 The 12 MCP tools are now served over a real FastMCP transport:
